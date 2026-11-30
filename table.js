@@ -19,5 +19,19 @@ const table = {
 // pivotRecords(records) is equal to `table`
 
 export const pivotRecords = records => {
-  /* transform records into a table */
+  const columns = new Map()
+  const rowCount = records.length
+
+  records.forEach((record, index) => {
+    for (const key of Object.keys(record)) {
+      let column = columns.get(key)
+      if (column === undefined) {
+        column = new Array(rowCount).fill(undefined)
+        columns.set(key, column)
+      }
+      column[index] = record[key]
+    }
+  })
+
+  return Object.fromEntries(columns)
 }
